@@ -1,0 +1,75 @@
+# ========================================================
+# 1. COMPONENT: DEPLOYMENT (Web Server EduAkses Polos)
+# ========================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eduakses-deployment
+  labels:
+    app: eduakses
+spec:
+  replicas: 1 # Cukup 1 pod dulu agar proses copy file fokus dan cepat
+  selector:
+    matchLabels:
+      app: eduakses
+  template:
+    metadata:
+      labels:
+        app: eduakses
+    spec:
+      containers:
+      - name: eduakses-container
+        image: nginx:alpine
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          name: http
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "200m"
+            memory: "256Mi"
+
+---
+
+# ========================================================
+# 2. COMPONENT: SERVICE LOADBALANCER
+# ========================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: eduakses-service
+spec:
+  type: LoadBalancer 
+  selector:
+    app: eduakses
+  ports:
+  - protocol: TCP
+    port: 80         
+    targetPort: 80
+
+---
+
+# ========================================================
+# 3. COMPONENT: HORIZONTAL POD AUTOSCALER / HPA
+# ========================================================
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: eduakses-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: eduakses-deployment
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 50

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAkses | SDG 4 Premium Education Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-slate: #0f172a;
+            --accent-teal: #0d9488;
+            --sdg-red: #c5192d;
+            --light-bg: #ffffff;
+            --gold-accent: #d97706;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--light-bg);
+            color: #334155;
+            overflow-x: hidden;
+        }
+        .navbar { 
+            background: rgba(15, 23, 42, 0.9) !important; 
+            backdrop-filter: blur(10px);
+        }
+        
+        /* MODERN HERO SECTION WITH MESH GRADIENT */
+        .hero-section {
+            background: radial-gradient(at 0% 0%, rgba(13, 148, 136, 0.1) 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, rgba(197, 25, 45, 0.05) 0px, transparent 50%);
+            padding: 200px 0 140px 0;
+            position: relative;
+        }
+        .sdg-badge {
+            background: linear-gradient(90deg, var(--sdg-red), #ef4444);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.75rem;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(197,25,45,0.2);
+        }
+        .floating-icon {
+            animation: floating 3s ease-in-out infinite;
+            color: var(--primary-slate);
+            opacity: 0.1;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* PREMIUM CARDS */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+            border-color: var(--accent-teal);
+        }
+        
+        .stat-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary-slate), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .target-item {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #f1f5f9;
+            transition: 0.3s;
+        }
+        .target-item:hover {
+            background: #fffafa;
+            border-left: 8px solid var(--sdg-red);
+        }
+
+        .tech-pill {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin: 6px;
+            display: inline-flex;
+            align-items: center;
+            transition: 0.3s;
+        }
+        .tech-pill:hover { background: white; transform: translateY(-3px); border-color: var(--accent-teal); }
+
+        /* DASHBOARD APP STYLES */
+        #learning-dashboard { display: none; padding-top: 120px; }
+        .sidebar-menu {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+        .sidebar-link {
+            display: flex; align-items: center; gap: 15px; padding: 15px;
+            color: #64748b; text-decoration: none; border-radius: 12px;
+            font-weight: 700; transition: 0.3s; margin-bottom: 10px;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background: #f0fdfa; color: var(--accent-teal);
+        }
+        .content-card {
+            background: white; border-radius: 24px; padding: 45px;
+            border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        
+        /* QUIZ STYLES */
+        .quiz-option {
+            border: 2px solid #f1f5f9; border-radius: 15px; padding: 18px 25px;
+            margin-bottom: 15px; cursor: pointer; transition: 0.2s; font-weight: 600;
+        }
+        .quiz-option:hover { background: #f8fafc; }
+        .quiz-option.selected { 
+            background: #f0fdfa; border-color: var(--accent-teal); 
+            color: var(--accent-teal); box-shadow: 0 10px 20px rgba(13,148,136,0.1); 
+        }
+        
+        footer { background: var(--primary-slate); color: #94a3b8; padding: 60px 0; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" onclick="showPage('landing')">
+                <i class="fa-solid fa-graduation-cap me-2 text-info"></i>EDU<span class="text-info">AKSES</span>
+            </a>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link fw-bold text-white opacity-75" href="#" onclick="showPage('landing')">Visi SDG 4</a></li>
+                    <li class="nav-item"><a class="btn btn-info fw-extrabold px-4 rounded-pill shadow-lg" href="#" onclick="showPage('dashboard')" style="background-color: var(--accent-teal); color: white; border: none;">MULAI BELAJAR</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="landing-page">
+        <header class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 text-center text-lg-start">
+                        <span class="sdg-badge">Sustainable Development Goals</span>
+                        <h1 class="display-3 mb-4" style="font-weight: 800; color: var(--primary-slate); letter-spacing: -2px;">Membuka Gerbang Dunia Lewat <span style="color: var(--accent-teal);">Edukasi Digital</span></h1>
+                        <p class="lead mb-5 text-muted fw-medium" style="max-width: 600px; line-height: 1.8;">EduAkses bukan sekadar portal belajar. Kami adalah ekosistem inklusif yang memanfaatkan infrastruktur <b>Cloud Kubernetes</b> untuk memastikan pendidikan berkualitas dapat menjangkau setiap sudut negeri tanpa batas.</p>
+                        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                            <button onclick="showPage('dashboard')" class="btn btn-dark btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg">MASUK KELAS SEKARANG <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                            <a href="#target" class="btn btn-outline-dark btn-lg px-5 py-3 rounded-pill fw-bold">PELAJARI VISI</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-none d-lg-block text-center">
+                        <i class="fa-solid fa-fingerprint floating-icon" style="font-size: 18rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="container py-5" style="margin-top: -80px;">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card text-center">
+                        <div class="stat-value">260M+</div>
+                        <p class="fw-bold text-muted text-uppercase small mt-2">Anak Putus Sekolah Dunia</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card text-center">
+                        <div class="stat-value" style="background: linear-gradient(90deg, var(--gold-accent), var(--sdg-red)); -webkit-background-clip: text;">617M</div>
+                        <p class="fw-bold text-muted text-uppercase small mt-2">Minim Literasi Dasar</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card text-center">
+                        <div class="stat-value" style="background: linear-gradient(90deg, #10b981, #059669); -webkit-background-clip: text;">100%</div>
+                        <p class="fw-bold text-muted text-uppercase small mt-2">Akses Terbuka & Inklusif</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="target" class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <h2 class="display-5 fw-extrabold mb-4" style="color: var(--primary-slate);">Target Nyata PBB 2030</h2>
+                    <p class="text-muted lead mb-5">Kami berkomitmen penuh pada agenda global untuk menghilangkan hambatan pendidikan di seluruh tingkatan.</p>
+                    <div class="p-4 rounded-4" style="background: #f1f5f9;">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-quote-left me-2 text-danger"></i>Misi Inklusivitas</h5>
+                        <p class="small mb-0 font-italic">"Pendidikan adalah senjata paling mematikan yang bisa kamu gunakan untuk mengubah dunia." — Nelson Mandela</p>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="target-item shadow-sm">
+                        <h5 class="fw-extrabold mb-2">4.1 Pendidikan Dasar Global</h5>
+                        <p class="text-muted small mb-0">Menjamin pendidikan dasar dan menengah yang gratis, setara, dan berkualitas bagi semua anak.</p>
+                    </div>
+                    <div class="target-item shadow-sm">
+                        <h5 class="fw-extrabold mb-2">4.4 Keahlian Kerja Digital</h5>
+                        <p class="text-muted small mb-0">Meningkatkan jumlah remaja dengan keahlian teknis relevan untuk mendapatkan pekerjaan layak.</p>
+                    </div>
+                    <div class="target-item shadow-sm">
+                        <h5 class="fw-extrabold mb-2">4.5 Kesetaraan Akses Gender</h5>
+                        <p class="text-muted small mb-0">Menghilangkan disparitas gender dan menjamin akses pendidikan yang sama bagi kelompok rentan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5 text-center">
+            <h2 class="fw-extrabold mb-5">Teknologi Modern Di Balik Layar</h2>
+            <div class="p-5 glass-card">
+                <div class="tech-pill"><i class="fa-brands fa-aws me-2 text-warning"></i> AWS EKS</div>
+                <div class="tech-pill"><i class="fa-brands fa-docker me-2 text-primary"></i> DOCKER</div>
+                <div class="tech-pill"><i class="fa-solid fa-cubes me-2 text-info"></i> KUBERNETES</div>
+                <div class="tech-pill"><i class="fa-solid fa-bolt me-2 text-danger"></i> HPA SCALING</div>
+                <div class="tech-pill"><i class="fa-brands fa-node-js me-2 text-success"></i> NODE.JS</div>
+                <div class="tech-pill"><i class="fa-brands fa-bootstrap me-2 text-purple"></i> BOOTSTRAP 5</div>
+                <hr class="my-4 opacity-10">
+                <p class="small fw-bold text-muted"><i class="fa-solid fa-shield-halved text-success me-2"></i> INFRASTRUKTUR CLOUD TERUJI UNTUK STABILITAS SISTEM BELAJAR</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="learning-dashboard" class="container">
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <div class="sidebar-menu shadow-sm">
+                    <h6 class="fw-extrabold small text-muted mb-4 px-2">NAVIGASI BELAJAR</h6>
+                    <a href="#" id="link-materi" class="sidebar-link active" onclick="switchTab('materi')">
+                        <i class="fa-solid fa-layer-group"></i> Modul Materi
+                    </a>
+                    <a href="#" id="link-quiz" class="sidebar-link" onclick="switchTab('quiz')">
+                        <i class="fa-solid fa-vial"></i> Kuis Interaktif
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div id="tab-materi" class="content-card">
+                    <h3 class="fw-extrabold mb-4"><i class="fa-solid fa-book-open text-info me-2"></i>Pusat Materi EduAkses</h3>
+                    <div class="accordion accordion-flush" id="accordionMateri">
+                        <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
+                            <h2 class="accordion-header"><button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#m1">Modul 1: Konsep Dasar Cloud Computing</button></h2>
+                            <div id="m1" class="accordion-collapse collapse show" data-bs-parent="#accordionMateri"><div class="accordion-body text-muted">Cloud computing adalah pengiriman layanan komputasi melalui internet dengan sistem pembayaran sesuai pemakaian (Pay-as-you-go).</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#m2">Modul 2: Apa itu Kubernetes (K8s)?</button></h2>
+                            <div id="m2" class="accordion-collapse collapse" data-bs-parent="#accordionMateri"><div class="accordion-body text-muted">Kubernetes adalah platform open-source untuk mengotomatisasi penyebaran, penskalaan, dan manajemen container aplikasi.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#m3">Modul 3: Mekanisme HPA & Auto-Scaling</button></h2>
+                            <div id="m3" class="accordion-collapse collapse" data-bs-parent="#accordionMateri"><div class="accordion-body text-muted">HPA secara otomatis menyesuaikan jumlah Pod dalam deployment berdasarkan penggunaan CPU atau memori agar aplikasi tidak lambat.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#m4">Modul 4: Cloud & Sustainable Goals (SDGs)</button></h2>
+                            <div id="m4" class="accordion-collapse collapse" data-bs-parent="#accordionMateri"><div class="accordion-body text-muted">Cloud membantu efisiensi daya server dan meminimalkan limbah fisik melalui digitalisasi infrastruktur dan materi edukasi.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#m5">Modul 5: Pengenalan Docker Container</button></h2>
+                            <div id="m5" class="accordion-collapse collapse" data-bs-parent="#accordionMateri"><div class="accordion-body text-muted">Docker membungkus aplikasi beserta dependensinya menjadi container yang konsisten dijalankan di lingkungan manapun.</div></div>
+                        </div>
+                        <div class="accordion-item border rounded-4 overflow-hidden">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#m6">Modul 6: Keunggulan Layanan AWS EKS</button></h2>
+                            <div id="m6" class="accordion-collapse collapse" data-bs-parent="#accordionMateri"><div class="accordion-body text-muted">AWS EKS mempermudah pengelolaan cluster Kubernetes di cloud dengan keamanan dan ketersediaan tinggi dari AWS.</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-quiz" class="content-card" style="display: none;">
+                    <div id="quiz-game-wrapper">
+                        <h4 class="fw-extrabold mb-4">Evaluasi Pemahaman</h4>
+                        <h5 class="fw-bold mb-4 p-4 bg-light rounded-4" id="question-text">Memuat pertanyaan...</h5>
+                        <div id="quiz-options-list"></div>
+                        <button class="btn btn-dark w-100 fw-bold py-3 mt-4 rounded-pill" id="btn-next-quiz" onclick="nextQuestion()">SOAL BERIKUTNYA <i class="fa-solid fa-chevron-right ms-1"></i></button>
+                    </div>
+
+                    <div id="quiz-score-card" class="text-center p-4 d-none">
+                        <i class="fa-solid fa-award fa-5x text-warning mb-4"></i>
+                        <h2 class="fw-extrabold mb-2">Evaluasi Selesai!</h2>
+                        <p class="text-muted">Skor Anda telah dihitung berdasarkan seluruh materi yang dipelajari.</p>
+                        <h1 class="display-2 fw-extrabold text-info my-4" id="final-score-value">0</h1>
+                        <button class="btn btn-dark px-5 py-3 rounded-pill fw-bold" onclick="restartQuizEngine()">ULANGI EVALUASI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center">
+        <div class="container">
+            <h5 class="fw-bold text-white mb-3">EduAkses Platform</h5>
+            <p class="small text-muted mb-0">Implementasi Tugas Kubernetes AWS EKS — SDGs 4 Quality Education</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function showPage(pageId) {
+            if(pageId === 'landing') {
+                document.getElementById('landing-page').style.display = 'block';
+                document.getElementById('learning-dashboard').style.display = 'none';
+            } else {
+                document.getElementById('landing-page').style.display = 'none';
+                document.getElementById('learning-dashboard').style.display = 'block';
+                switchTab('materi');
+            }
+        }
+
+        function switchTab(tabId) {
+            if(tabId === 'materi') {
+                document.getElementById('tab-materi').style.display = 'block';
+                document.getElementById('tab-quiz').style.display = 'none';
+                document.getElementById('link-materi').classList.add('active');
+                document.getElementById('link-quiz').classList.remove('active');
+            } else {
+                document.getElementById('tab-materi').style.display = 'none';
+                document.getElementById('tab-quiz').style.display = 'block';
+                document.getElementById('link-materi').classList.remove('active');
+                document.getElementById('link-quiz').classList.add('active');
+                initQuizEngine();
+            }
+        }
+
+        const bankSoal = [
+            { question: "Layanan AWS untuk orkestrasi Kubernetes terkelola adalah...", options: ["A. Amazon EC2", "B. Amazon EKS", "C. Amazon S3", "D. Amazon RDS"], correct: "B" },
+            { question: "Komponen K8s yang menambah replika Pod otomatis berdasarkan load CPU adalah...", options: ["A. Ingress", "B. HPA", "C. ConfigMap", "D. Secret"], correct: "B" },
+            { question: "Poin SDGs yang berfokus pada Pendidikan Berkualitas adalah...", options: ["A. Poin 1", "B. Poin 4", "C. Poin 7", "D. Poin 13"], correct: "B" },
+            { question: "Unit terkecil di Kubernetes yang menjalankan container disebut...", options: ["A. Pod", "B. Node", "C. Cluster", "D. Service"], correct: "A" },
+            { question: "Metrik utama yang dipantau oleh HPA secara default adalah...", options: ["A. Kecepatan Internet", "B. CPU & Memori", "C. Lokasi Server", "D. Warna Web"], correct: "B" },
+            { question: "Teknologi pembungkus aplikasi agar konsisten dijalankan di mana saja disebut...", options: ["A. Virtual Machine", "B. Docker Container", "C. Web Browser", "D. Cloud Storage"], correct: "B" },
+            { question: "Otomasi Cloud membantu SDGs lingkungan dengan cara...", options: ["A. Menambah Server", "B. Optimasi daya listrik server", "C. Membeli Komputer baru", "D. Mengganti Kabel"], correct: "B" }
+        ];
+
+        let indexSoalSekarang = 0;
+        let totalSkorBener = 0;
+        let opsiUserTerpilih = "";
+
+        function initQuizEngine() {
+            indexSoalSekarang = 0; totalSkorBener = 0; opsiUserTerpilih = "";
+            document.getElementById('quiz-game-wrapper').classList.remove('d-none');
+            document.getElementById('quiz-score-card').classList.add('d-none');
+            renderSoalKeScreen();
+        }
+
+        function renderSoalKeScreen() {
+            opsiUserTerpilih = "";
+            const databaseSoal = bankSoal[indexSoalSekarang];
+            document.getElementById('question-text').innerHTML = databaseSoal.question;
+            const listContainer = document.getElementById('quiz-options-list');
+            listContainer.innerHTML = "";
+            databaseSoal.options.forEach(opsi => {
+                const hurufOpsi = opsi.charAt(0);
+                const divElement = document.createElement('div');
+                divElement.className = "quiz-option";
+                divElement.innerHTML = opsi;
+                divElement.onclick = function() {
+                    const semuaOpsi = document.getElementsByClassName('quiz-option');
+                    for(let i=0; i<semuaOpsi.length; i++) { semuaOpsi[i].classList.remove('selected'); }
+                    divElement.classList.add('selected');
+                    opsiUserTerpilih = hurufOpsi;
+                };
+                listContainer.appendChild(divElement);
+            });
+            if(indexSoalSekarang === bankSoal.length - 1) {
+                document.getElementById('btn-next-quiz').innerHTML = `HITUNG NILAI AKHIR <i class="fa-solid fa-flag-checkered ms-2"></i>`;
+            } else {
+                document.getElementById('btn-next-quiz').innerHTML = `SOAL BERIKUTNYA <i class="fa-solid fa-chevron-right ms-2"></i>`;
+            }
+        }
+
+        function nextQuestion() {
+            if(!opsiUserTerpilih) { alert("Pilih jawaban Anda!"); return; }
+            if(opsiUserTerpilih === bankSoal[indexSoalSekarang].correct) { totalSkorBener++; }
+            if(indexSoalSekarang < bankSoal.length - 1) {
+                indexSoalSekarang++; renderSoalKeScreen();
+            } else {
+                document.getElementById('quiz-game-wrapper').classList.add('d-none');
+                document.getElementById('quiz-score-card').classList.remove('d-none');
+                let skor = Math.round((totalSkorBener / bankSoal.length) * 100);
+                document.getElementById('final-score-value').innerHTML = skor + " / 100";
+            }
+        }
+
+        function restartQuizEngine() { initQuizEngine(); }
+    </script>
+</body>
+</html>
